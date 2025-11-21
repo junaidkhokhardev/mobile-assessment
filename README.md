@@ -138,7 +138,7 @@ The database includes:
 ### Mobile
 
 - API URL is configured via `react-native-config` (see `.env.example`)
-- For physical devices, use your computer's local IP instead of `localhost`
+- **Important** Use your computer's local IP instead of `localhost`
 - Authentication tokens are stored in AsyncStorage
 
 ## Troubleshooting
