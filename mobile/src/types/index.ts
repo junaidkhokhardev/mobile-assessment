@@ -10,6 +10,17 @@ export interface Product {
   price: number;
   image_url: string;
   stock_quantity: number;
+  average_rating?: number;
+  reviews_count?: number;
+}
+
+export interface Review {
+  id: number;
+  user_id: number;
+  user_email: string;
+  rating: number;
+  comment: string;
+  created_at: string;
 }
 
 export interface CartItem {
