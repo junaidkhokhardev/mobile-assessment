@@ -3,9 +3,7 @@ Rails.application.routes.draw do
     post '/auth/login', to: 'auth#login'
     post '/auth/signup', to: 'auth#signup'
 
-    resources :products, only: [:index, :show] do
-      resources :reviews, only: [:index, :create]
-    end
+    resources :products, only: [:index, :show]
 
     get '/cart', to: 'cart#show'
     post '/cart/items', to: 'cart#add_item'

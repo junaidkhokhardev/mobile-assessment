@@ -16,31 +16,6 @@ if [ ! -d "backend" ] || [ ! -d "mobile" ]; then
     exit 1
 fi
 
-# Function to check and run migrations
-check_migrations() {
-    echo -e "${BLUE}Checking for pending migrations...${NC}"
-    cd backend
-    
-    # Check if database exists and has pending migrations
-    if bundle exec rails db:migrate:status > /dev/null 2>&1; then
-        # Database exists, check for pending migrations
-        if bundle exec rails db:migrate:status 2>/dev/null | grep -q "down"; then
-            echo -e "${BLUE}Running pending migrations...${NC}"
-            bundle exec rails db:migrate
-            echo -e "${GREEN}Migrations completed${NC}"
-        else
-            echo -e "${GREEN}Database is up to date${NC}"
-        fi
-    else
-        # Database might not exist, try to prepare it
-        echo -e "${BLUE}Preparing database (this may run migrations)...${NC}"
-        bundle exec rails db:prepare 2>/dev/null || {
-            echo -e "${BLUE}Note: If database setup fails, run 'cd backend && rails db:setup' manually${NC}"
-        }
-    fi
-    cd ..
-}
-
 # Function to start Rails server
 start_backend() {
     echo -e "${GREEN}Starting Rails backend server...${NC}"
@@ -62,9 +37,6 @@ start_metro() {
     echo "Metro bundler starting..."
     cd ..
 }
-
-# Check and run migrations if needed
-check_migrations
 
 # Start both servers
 start_backend
