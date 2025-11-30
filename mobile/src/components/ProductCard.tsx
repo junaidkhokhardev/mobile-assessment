@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { Product } from '../types';
-import { StarRating } from './StarRating';
 
 interface ProductCardProps {
   product: Product;
@@ -21,17 +20,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) =>
           {product.name}
         </Text>
         <Text style={styles.price}>${product.price.toFixed(2)}</Text>
-        {product.average_rating && product.average_rating > 0 && (
-          <View style={styles.ratingContainer}>
-            <StarRating rating={product.average_rating} size={14} />
-            <Text style={styles.ratingText}>
-              {product.average_rating.toFixed(1)}
-              {product.reviews_count && product.reviews_count > 0
-                ? ` (${product.reviews_count})`
-                : ''}
-            </Text>
-          </View>
-        )}
         {product.stock_quantity > 0 ? (
           <Text style={styles.stock}>In Stock ({product.stock_quantity})</Text>
         ) : (
@@ -73,16 +61,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#007AFF',
     marginBottom: 4,
-  },
-  ratingContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  ratingText: {
-    marginLeft: 4,
-    fontSize: 12,
-    color: '#666',
   },
   stock: {
     fontSize: 12,
